@@ -55,7 +55,7 @@ wget -O - https://github.com/nikkinikki-org/OpenWrt-nikki/raw/refs/heads/main/in
 
 `nikki` 运行提供 `/usr/bin/mihomo` 的核心。默认是 `mihomo-meta`，`mihomo-alpha` 是 mihomo 的另一个分支。
 
-`concord`（aarch64 和 x86_64）是用 Rust 编写的核心 [Concord](https://github.com/flint-proxy/concord)，它读取相同的配置文件，使用与 mihomo 相同的命令行，内存占用约为其一半。安装后它会接管 `/usr/bin/mihomo`：
+`concord`（aarch64 和 x86_64）是用 Rust 编写的核心 [Concord](https://github.com/oviron/concord)，它读取相同的配置文件，使用与 mihomo 相同的命令行，内存占用约为其一半。安装后它会接管 `/usr/bin/mihomo`：
 
 ```shell
 # for opkg
@@ -73,7 +73,7 @@ apk add concord
 apk del concord
 ```
 
-使用 `concord` 时以下选项无效：TUN 栈和分段最大长度（它只有一个栈）、API TLS 监听、安全路径以及 Go 环境变量。使用了它不支持的选项的节点会被跳过，并在核心日志中给出警告。详见其[兼容性说明](https://github.com/flint-proxy/concord/blob/main/docs/compatibility.md)。
+使用 `concord` 时以下选项无效：TUN 栈和分段最大长度（它只有一个栈）、API TLS 监听、安全路径以及 Go 环境变量。使用了它不支持的选项的节点会被跳过，并在核心日志中给出警告。详见其[兼容性说明](https://github.com/oviron/concord/blob/main/docs/compatibility.md)。
 
 ## 卸载并重置
 
