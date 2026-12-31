@@ -55,7 +55,7 @@ wget -O - https://github.com/nikkinikki-org/OpenWrt-nikki/raw/refs/heads/main/in
 
 `nikki` runs whatever provides `/usr/bin/mihomo`. By default that is `mihomo-meta`, `mihomo-alpha` is the other branch of mihomo.
 
-`concord` (aarch64 and x86_64) is [Concord](https://github.com/oviron/concord), a core written in Rust that reads the same profile and takes the same command line as mihomo in about half of its memory. It takes over `/usr/bin/mihomo` while it is installed:
+`concord` (aarch64 and x86_64) is [Concord](https://github.com/flint-proxy/concord), a core written in Rust that reads the same profile and takes the same command line as mihomo in about half of its memory. It takes over `/usr/bin/mihomo` while it is installed:
 
 ```shell
 # for opkg
@@ -79,7 +79,7 @@ apk add mihomo-meta
 /etc/init.d/nikki restart
 ```
 
-What does not apply with `concord`: TUN Stack and GSO Max Size (it has one stack), API TLS Listen, Safe Paths and the Go environment variables. A node with an option it does not know is skipped with a warning in the core log. See its [compatibility notes](https://github.com/oviron/concord/blob/main/docs/compatibility.md).
+What does not apply with `concord`: TUN Stack and GSO Max Size (it has one stack), API TLS Listen, Safe Paths and the Go environment variables. A node it cannot run stays in its groups as unavailable, with a warning in the core log, and what is sent through it fails. See its [compatibility notes](https://github.com/flint-proxy/concord/blob/main/docs/compatibility.md).
 
 ## Uninstall & Reset
 
