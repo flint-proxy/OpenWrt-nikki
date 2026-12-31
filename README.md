@@ -87,9 +87,15 @@ opkg install mihomo-meta
 opkg remove --force-depends concord
 /etc/init.d/nikki restart
 
-# for apk
+# for apk, which keeps one core at a time: remove the one you have by name, then add the other
+apk del mihomo-meta
 apk add concord
+/etc/init.d/nikki restart
+
+# go back to mihomo
 apk del concord
+apk add mihomo-meta
+/etc/init.d/nikki restart
 ```
 
 What does not apply with `concord`: TUN Stack and GSO Max Size (it has one stack), API TLS Listen, Safe Paths and the Go environment variables. A node with an option it does not know is skipped with a warning in the core log. See its [compatibility notes](https://github.com/oviron/concord/blob/main/docs/compatibility.md).
