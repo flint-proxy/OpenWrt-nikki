@@ -196,8 +196,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          tag=$(gh api repos/oviron/concord/releases/latest -q .tag_name)
-          gh release download "$tag" -R oviron/concord -p SHA256SUMS
+          tag=$(gh api repos/flint-proxy/concord/releases/latest -q .tag_name)
+          gh release download "$tag" -R flint-proxy/concord -p SHA256SUMS
           version=${tag#v}
           echo "version=$version" >> $GITHUB_OUTPUT
           echo "pkg_version=${version/-flint./.}" >> $GITHUB_OUTPUT
@@ -233,4 +233,4 @@ jobs:
           commit-message: "chore: update concord to v${{ needs.get_latest_concord_info.outputs.version }}"
           title: "chore: update concord to v${{ needs.get_latest_concord_info.outputs.version }}"
           body: |
-            [Changelog](https://github.com/oviron/concord/compare/v${{ needs.get_current_concord_info.outputs.version }}...v${{  needs.get_latest_concord_info.outputs.version }})
+            [Changelog](https://github.com/flint-proxy/concord/compare/v${{ needs.get_current_concord_info.outputs.version }}...v${{  needs.get_latest_concord_info.outputs.version }})

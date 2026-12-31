@@ -10,7 +10,7 @@ CONCORD_HASH_arm64-4k:=5d6bc7d5301f372d49a761e61b54f36195033ef798816c306090b11db
 CONCORD_HASH_amd64:=5de806a64246653fc95af0b77af8c1ec25b794916d6278db7e140051b0339a5e
 
 PKG_SOURCE:=concord-linux-$(CONCORD_ARCH)-v$(CONCORD_VERSION).gz
-PKG_SOURCE_URL:=https://github.com/oviron/concord/releases/download/v$(CONCORD_VERSION)
+PKG_SOURCE_URL:=https://github.com/flint-proxy/concord/releases/download/v$(CONCORD_VERSION)
 PKG_HASH:=$(CONCORD_HASH_$(CONCORD_ARCH))
 
 PKG_LICENSE:=GPL-3.0-or-later
@@ -26,7 +26,7 @@ define Package/concord
   SECTION:=net
   CATEGORY:=Network
   TITLE:=A rule based proxy in Rust, in place of mihomo.
-  URL:=https://github.com/oviron/concord
+  URL:=https://github.com/flint-proxy/concord
   DEPENDS:=@(aarch64||x86_64) +ca-bundle +ip-full +kmod-inet-diag +kmod-tun
   PROVIDES:=mihomo
   ALTERNATIVES:=\
