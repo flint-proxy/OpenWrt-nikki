@@ -38,6 +38,18 @@ jobs:
           persist-credentials: false
 
       - name: build
+        id: build
+        continue-on-error: true
+        uses: openwrt/gh-action-sdk@f5813d30eeef3534b58ac7e79c5d8842b6035434 # main
+        env:
+          ARCH: ${{ matrix.arch }}-${{ matrix.branch }}
+          FEEDNAME: nikki
+          PACKAGES: mihomo-flint ${{ (startsWith(matrix.arch, 'aarch64') || matrix.arch == 'x86_64') && 'concord' || '' }} nikki luci-app-nikki
+          NO_REFRESH_CHECK: true
+
+      # The download server of OpenWrt answers 503 now and then.
+      - name: build again
+        if: steps.build.outcome == 'failure'
         uses: openwrt/gh-action-sdk@f5813d30eeef3534b58ac7e79c5d8842b6035434 # main
         env:
           ARCH: ${{ matrix.arch }}-${{ matrix.branch }}
