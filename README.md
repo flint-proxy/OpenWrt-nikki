@@ -19,7 +19,7 @@ Transparent Proxy with Mihomo on OpenWrt.
 
 ## This fork
 
-[Nikki](https://github.com/nikkinikki-org/OpenWrt-nikki) by its authors, plus the packages of two more [cores](#cores). Questions about these cores belong to [Concord](https://github.com/oviron/concord/issues) and [mihomo](https://github.com/flint-proxy/mihomo/issues) of oviron, not to the authors of Nikki.
+[Nikki](https://github.com/nikkinikki-org/OpenWrt-nikki) by its authors, plus the packages of two more [cores](#cores). Questions about these cores belong to [Concord](https://github.com/oviron/concord/issues) and [mihomo](https://github.com/flint-proxy/mihomo/issues) of flint-proxy, not to the authors of Nikki.
 
 `mihomo-flint` is mihomo with the TLS fingerprints of current browsers, for ARM and MIPS too. To install Nikki of this fork, or to put it over the one you have:
 
