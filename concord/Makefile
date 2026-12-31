@@ -1,13 +1,13 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=concord
-PKG_VERSION:=0.1.1.3
+PKG_VERSION:=0.1.1.4
 PKG_RELEASE:=1
 
-CONCORD_VERSION:=0.1.1-flint.3
+CONCORD_VERSION:=0.1.1-flint.4
 CONCORD_ARCH:=$(if $(filter aarch64,$(ARCH)),arm64-4k,$(if $(filter x86_64,$(ARCH)),amd64))
-CONCORD_HASH_arm64-4k:=skip
-CONCORD_HASH_amd64:=skip
+CONCORD_HASH_arm64-4k:=e93a655b0869d1bb4b9e307d8a95588a0bffde2492c37087f52da9052e029985
+CONCORD_HASH_amd64:=34864a985c4696c17f2b637a05f9465cbfc5de1f2dcc52adf4458754c345c731
 
 PKG_SOURCE:=concord-linux-$(CONCORD_ARCH)-v$(CONCORD_VERSION).gz
 PKG_SOURCE_URL:=https://github.com/oviron/concord/releases/download/v$(CONCORD_VERSION)
