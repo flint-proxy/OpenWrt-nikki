@@ -1,0 +1,97 @@
+name: flint-release
+
+# Packages of this fork: a tag <nikki version>-flint.<n>. The authors' workflows run on v* tags and publish to their feed.
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - '*-flint.*'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: ${{ matrix.arch }}-${{ matrix.branch }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        arch:
+          - aarch64_cortex-a53
+          - aarch64_cortex-a72
+          - aarch64_cortex-a76
+          - aarch64_generic
+          - arm_cortex-a7_neon-vfpv4
+          - arm_cortex-a9_vfpv3-d16
+          - arm_cortex-a15_neon-vfpv4
+          - mips_24kc
+          - mipsel_24kc
+          - x86_64
+        branch:
+          - openwrt-24.10
+          - openwrt-25.12
+    steps:
+      - name: checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: build
+        uses: openwrt/gh-action-sdk@f5813d30eeef3534b58ac7e79c5d8842b6035434 # main
+        env:
+          ARCH: ${{ matrix.arch }}-${{ matrix.branch }}
+          FEEDNAME: nikki
+          PACKAGES: mihomo-flint ${{ (startsWith(matrix.arch, 'aarch64') || matrix.arch == 'x86_64') && 'concord' || '' }} nikki luci-app-nikki
+          NO_REFRESH_CHECK: true
+
+      - name: pack
+        run: |
+          dir=bin/packages/${{ matrix.arch }}/nikki
+          ls -l "$dir"
+          for name in mihomo-flint nikki luci-app-nikki; do
+            ls "$dir/$name"[_-]* >/dev/null
+          done
+          tar -czf "nikki_${{ matrix.arch }}-${{ matrix.branch }}.tar.gz" -C "$dir" .
+
+      - name: upload
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: nikki_${{ matrix.arch }}-${{ matrix.branch }}
+          path: nikki_*.tar.gz
+
+  release:
+    if: github.ref_type == 'tag'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    steps:
+      - name: checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: download
+        uses: actions/download-artifact@v8
+        with:
+          pattern: nikki_*
+          path: dist
+          merge-multiple: true
+
+      - name: checksums
+        run: cd dist && sha256sum nikki_*.tar.gz | tee SHA256SUMS
+
+      - name: attest
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-checksums: dist/SHA256SUMS
+
+      - name: publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" dist/* --verify-tag --latest \
+            --title "Nikki $GITHUB_REF_NAME" --notes-file .github/flint-release-notes.md
