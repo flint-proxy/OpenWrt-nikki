@@ -22,8 +22,11 @@ tar -xzf nikki.tar.gz
 opkg update && opkg install ./concord_*.ipk ./nikki_*.ipk ./luci-app-nikki_*.ipk
 
 # OpenWrt 25.12
+# if you installed a core by name, remove it first: apk del mihomo-meta
 apk update && apk add --allow-untrusted ./concord-*.apk ./nikki-*.apk ./luci-app-nikki-*.apk
 ```
+
+`concord` is built for aarch64 and x86_64; elsewhere take `mihomo-flint`. The packages of these two cores are in the archive, not in the feed: where [Cores](#cores) says `concord`, give the file, as above.
 
 ## Prerequisites
 
