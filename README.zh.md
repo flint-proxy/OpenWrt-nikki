@@ -51,6 +51,30 @@ apk add luci-i18n-nikki-zh-cn
 wget -O - https://github.com/nikkinikki-org/OpenWrt-nikki/raw/refs/heads/main/install.sh | ash
 ```
 
+## 核心
+
+`nikki` 运行提供 `/usr/bin/mihomo` 的核心。默认是 `mihomo-meta`，`mihomo-alpha` 是 mihomo 的另一个分支。
+
+`concord`（aarch64 和 x86_64）是用 Rust 编写的核心 [Concord](https://github.com/oviron/concord)，它读取相同的配置文件，使用与 mihomo 相同的命令行，内存占用约为其一半。安装后它会接管 `/usr/bin/mihomo`：
+
+```shell
+# for opkg
+opkg install concord
+opkg remove --force-depends mihomo-meta # 可选，释放闪存空间
+/etc/init.d/nikki restart
+
+# 恢复 mihomo
+opkg install mihomo-meta
+opkg remove --force-depends concord
+/etc/init.d/nikki restart
+
+# for apk
+apk add concord
+apk del concord
+```
+
+使用 `concord` 时以下选项无效：TUN 栈和分段最大长度（它只有一个栈）、API TLS 监听、安全路径以及 Go 环境变量。使用了它不支持的选项的节点会被跳过，并在核心日志中给出警告。详见其[兼容性说明](https://github.com/oviron/concord/blob/main/docs/compatibility.md)。
+
 ## 卸载并重置
 
 ```shell
@@ -64,7 +88,7 @@ wget -O - https://github.com/nikkinikki-org/OpenWrt-nikki/raw/refs/heads/main/un
 ## 如何工作
 
 1. 混入并更新配置文件。
-2. 启动 Mihomo。
+2. 启动核心。
 3. 设置定时重启。
 4. 配置 IP 规则/路由。
 5. 生成防火墙配置并应用。

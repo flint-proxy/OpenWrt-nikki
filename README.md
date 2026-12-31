@@ -51,6 +51,30 @@ apk add luci-i18n-nikki-zh-cn
 wget -O - https://github.com/nikkinikki-org/OpenWrt-nikki/raw/refs/heads/main/install.sh | ash
 ```
 
+## Cores
+
+`nikki` runs whatever provides `/usr/bin/mihomo`. By default that is `mihomo-meta`, `mihomo-alpha` is the other branch of mihomo.
+
+`concord` (aarch64 and x86_64) is [Concord](https://github.com/oviron/concord), a core written in Rust that reads the same profile and takes the same command line as mihomo in about half of its memory. It takes over `/usr/bin/mihomo` while it is installed:
+
+```shell
+# for opkg
+opkg install concord
+opkg remove --force-depends mihomo-meta # optional, frees the flash
+/etc/init.d/nikki restart
+
+# go back to mihomo
+opkg install mihomo-meta
+opkg remove --force-depends concord
+/etc/init.d/nikki restart
+
+# for apk
+apk add concord
+apk del concord
+```
+
+What does not apply with `concord`: TUN Stack and GSO Max Size (it has one stack), API TLS Listen, Safe Paths and the Go environment variables. A node with an option it does not know is skipped with a warning in the core log. See its [compatibility notes](https://github.com/oviron/concord/blob/main/docs/compatibility.md).
+
 ## Uninstall & Reset
 
 ```shell
@@ -64,7 +88,7 @@ See [Wiki](https://github.com/nikkinikki-org/OpenWrt-nikki/wiki)
 ## How does it work
 
 1. Mixin and Update profile.
-2. Run mihomo.
+2. Run the core.
 3. Set scheduled restart.
 4. Set ip rule/route
 5. Generate nftables and apply it.

@@ -24,7 +24,7 @@ const methods = {
 				}
 			}
 			let core = '';
-			process = popen('mihomo -v | grep Mihomo | cut -d " " -f 3');
+			process = popen(`mihomo -v | awk '/Concord/ { print "Concord " $3; exit } /Mihomo/ { print $3; exit }'`);
 			if (process) {
 				core = trim(process.read('all'));
 				process.close();

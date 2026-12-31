@@ -167,3 +167,70 @@ jobs:
           title: "chore: update mihomo-meta to ${{ needs.get_latest_meta_info.outputs.latest_tag }}"
           body: |
             [Changelog](https://github.com/metacubex/mihomo/compare/${{ needs.get_current_meta_info.outputs.pkg_source_version }}...${{  needs.get_latest_meta_info.outputs.latest_tag }})
+  get_current_concord_info:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.info.outputs.version }}
+    steps:
+      - id: checkout
+        name: checkout
+        uses: actions/checkout@v6
+        with:
+          repository: nikkinikki-org/OpenWrt-nikki
+          ref: main
+          path: OpenWrt-nikki
+      - id: info
+        name: info
+        run: |
+          echo "version=$(grep "CONCORD_VERSION:=" OpenWrt-nikki/concord/Makefile | cut -d '=' -f 2)" >> $GITHUB_OUTPUT
+  get_latest_concord_info:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.info.outputs.version }}
+      pkg_version: ${{ steps.info.outputs.pkg_version }}
+      hash_arm64: ${{ steps.info.outputs.hash_arm64 }}
+      hash_amd64: ${{ steps.info.outputs.hash_amd64 }}
+    steps:
+      - id: info
+        name: info
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag=$(gh api repos/oviron/concord/releases/latest -q .tag_name)
+          gh release download "$tag" -R oviron/concord -p SHA256SUMS
+          version=${tag#v}
+          echo "version=$version" >> $GITHUB_OUTPUT
+          echo "pkg_version=${version/-flint./.}" >> $GITHUB_OUTPUT
+          echo "hash_arm64=$(grep " concord-linux-arm64-4k-" SHA256SUMS | cut -d ' ' -f 1)" >> $GITHUB_OUTPUT
+          echo "hash_amd64=$(grep " concord-linux-amd64-" SHA256SUMS | cut -d ' ' -f 1)" >> $GITHUB_OUTPUT
+  update_concord:
+    needs:
+      - get_current_concord_info
+      - get_latest_concord_info
+    if: ${{ needs.get_current_concord_info.outputs.version != needs.get_latest_concord_info.outputs.version }}
+    runs-on: ubuntu-latest
+    steps:
+      - id: checkout
+        name: checkout
+        uses: actions/checkout@v6
+        with:
+          repository: nikkinikki-org/OpenWrt-nikki
+          ref: main
+          path: OpenWrt-nikki
+      - id: update
+        name: update
+        run: |
+          sed -i "s/^PKG_VERSION:=.*/PKG_VERSION:=${{ needs.get_latest_concord_info.outputs.pkg_version }}/" OpenWrt-nikki/concord/Makefile
+          sed -i "s/^CONCORD_VERSION:=.*/CONCORD_VERSION:=${{ needs.get_latest_concord_info.outputs.version }}/" OpenWrt-nikki/concord/Makefile
+          sed -i "s/^CONCORD_HASH_arm64-4k:=.*/CONCORD_HASH_arm64-4k:=${{ needs.get_latest_concord_info.outputs.hash_arm64 }}/" OpenWrt-nikki/concord/Makefile
+          sed -i "s/^CONCORD_HASH_amd64:=.*/CONCORD_HASH_amd64:=${{ needs.get_latest_concord_info.outputs.hash_amd64 }}/" OpenWrt-nikki/concord/Makefile
+      - id: pr
+        name: pr
+        uses: peter-evans/create-pull-request@v8
+        with:
+          path: OpenWrt-nikki
+          branch: dependabot/concord
+          commit-message: "chore: update concord to v${{ needs.get_latest_concord_info.outputs.version }}"
+          title: "chore: update concord to v${{ needs.get_latest_concord_info.outputs.version }}"
+          body: |
+            [Changelog](https://github.com/oviron/concord/compare/v${{ needs.get_current_concord_info.outputs.version }}...v${{  needs.get_latest_concord_info.outputs.version }})
