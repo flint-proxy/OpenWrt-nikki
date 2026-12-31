@@ -1,3 +1,14 @@
+<div align="center">
+
+<a href="https://github.com/flint-proxy"><img src="https://raw.githubusercontent.com/flint-proxy/.github/main/brand/banner-OpenWrt-nikki.jpg" alt="Nikki, Flint build: Concord or mihomo on OpenWrt routers" width="100%"></a>
+
+<p>
+  <a href="https://github.com/flint-proxy/OpenWrt-nikki/releases/latest"><img src="https://img.shields.io/github/v/release/flint-proxy/OpenWrt-nikki?style=flat-square&color=FF6B00&logo=github&label=Flint%20build" alt="Latest release of the Flint build"></a>
+  <a href="https://github.com/nikkinikki-org/OpenWrt-nikki"><img src="https://img.shields.io/badge/fork%20of-nikkinikki--org%2FOpenWrt--nikki-162B3D?style=flat-square" alt="Fork of nikkinikki-org/OpenWrt-nikki"></a>
+</p>
+
+</div>
+
 ![GitHub License](https://img.shields.io/github/license/nikkinikki-org/OpenWrt-nikki?style=for-the-badge&logo=github) ![GitHub Tag](https://img.shields.io/github/v/release/nikkinikki-org/OpenWrt-nikki?style=for-the-badge&logo=github) ![GitHub Downloads (all assets, all releases)](https://img.shields.io/github/downloads/nikkinikki-org/OpenWrt-nikki/total?style=for-the-badge&logo=github) ![GitHub Repo stars](https://img.shields.io/github/stars/nikkinikki-org/OpenWrt-nikki?style=for-the-badge&logo=github) [![Telegram](https://img.shields.io/badge/Telegram-gray?style=for-the-badge&logo=telegram)](https://t.me/nikkinikki_org)
 
 English | [中文](README.zh.md)
@@ -8,14 +19,14 @@ Transparent Proxy with Mihomo on OpenWrt.
 
 ## This fork
 
-[Nikki](https://github.com/nikkinikki-org/OpenWrt-nikki) by its authors, plus the packages of two more [cores](#cores). Questions about these cores belong to [Concord](https://github.com/oviron/concord/issues) and [mihomo](https://github.com/oviron/mihomo/issues) of oviron, not to the authors of Nikki.
+[Nikki](https://github.com/nikkinikki-org/OpenWrt-nikki) by its authors, plus the packages of two more [cores](#cores). Questions about these cores belong to [Concord](https://github.com/flint-proxy/concord/issues) and [mihomo](https://github.com/flint-proxy/mihomo/issues) of oviron, not to the authors of Nikki.
 
 `mihomo-flint` is mihomo with the TLS fingerprints of current browsers, for ARM and MIPS too. To install Nikki of this fork, or to put it over the one you have:
 
 ```shell
 . /etc/openwrt_release
 mkdir -p /tmp/nikki && cd /tmp/nikki
-wget -O nikki.tar.gz "https://github.com/oviron/OpenWrt-nikki/releases/latest/download/nikki_$DISTRIB_ARCH-openwrt-${DISTRIB_RELEASE%.*}.tar.gz"
+wget -O nikki.tar.gz "https://github.com/flint-proxy/OpenWrt-nikki/releases/latest/download/nikki_$DISTRIB_ARCH-openwrt-${DISTRIB_RELEASE%.*}.tar.gz"
 tar -xzf nikki.tar.gz
 
 # OpenWrt 24.10, with concord or mihomo-flint as the core
@@ -77,7 +88,7 @@ wget -O - https://github.com/nikkinikki-org/OpenWrt-nikki/raw/refs/heads/main/in
 
 `nikki` runs whatever provides `/usr/bin/mihomo`. By default that is `mihomo-meta`, `mihomo-alpha` is the other branch of mihomo.
 
-`concord` (aarch64 and x86_64) is [Concord](https://github.com/oviron/concord), a core written in Rust that reads the same profile and takes the same command line as mihomo in about half of its memory. It takes over `/usr/bin/mihomo` while it is installed:
+`concord` (aarch64 and x86_64) is [Concord](https://github.com/flint-proxy/concord), a core written in Rust that reads the same profile and takes the same command line as mihomo in about half of its memory. It takes over `/usr/bin/mihomo` while it is installed:
 
 ```shell
 # for opkg
@@ -101,7 +112,7 @@ apk add mihomo-meta
 /etc/init.d/nikki restart
 ```
 
-What does not apply with `concord`: TUN Stack and GSO Max Size (it has one stack), API TLS Listen, Safe Paths and the Go environment variables. A node with an option it does not know is skipped with a warning in the core log. See its [compatibility notes](https://github.com/oviron/concord/blob/main/docs/compatibility.md).
+What does not apply with `concord`: TUN Stack and GSO Max Size (it has one stack), API TLS Listen, Safe Paths and the Go environment variables. A node with an option it does not know is skipped with a warning in the core log. See its [compatibility notes](https://github.com/flint-proxy/concord/blob/main/docs/compatibility.md).
 
 ## Uninstall & Reset
 

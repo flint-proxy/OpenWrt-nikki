@@ -24,7 +24,7 @@ else ifneq ($(findstring vfpv,$(ARCH_PACKAGES)),)
 endif
 
 PKG_SOURCE:=mihomo-linux-$(MIHOMO_ARCH)-v$(MIHOMO_VERSION).gz
-PKG_SOURCE_URL:=https://github.com/oviron/mihomo/releases/download/v$(MIHOMO_VERSION)
+PKG_SOURCE_URL:=https://github.com/flint-proxy/mihomo/releases/download/v$(MIHOMO_VERSION)
 PKG_HASH:=$(MIHOMO_HASH_$(MIHOMO_ARCH))
 
 PKG_LICENSE:=GPL-3.0-or-later
@@ -40,7 +40,7 @@ define Package/mihomo-flint
   SECTION:=net
   CATEGORY:=Network
   TITLE:=mihomo with current browser fingerprints.
-  URL:=https://github.com/oviron/mihomo
+  URL:=https://github.com/flint-proxy/mihomo
   DEPENDS:=@(aarch64||x86_64||mipsel||mips||arm) +ca-bundle +ip-full +kmod-inet-diag +kmod-tun
   PROVIDES:=mihomo
   ALTERNATIVES:=\
